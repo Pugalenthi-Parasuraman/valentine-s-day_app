@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 350 40% 8%;
+    --foreground: 40 60% 95%;
+
+    --card: 350 35% 12%;
+    --card-foreground: 40 60% 95%;
+
+    --popover: 350 35% 12%;
+    --popover-foreground: 40 60% 95%;
+
+    --primary: 350 80% 55%;
+    --primary-foreground: 40 60% 98%;
+
+    --secondary: 40 70% 55%;
+    --secondary-foreground: 350 40% 8%;
+
+    --muted: 350 30% 18%;
+    --muted-foreground: 350 20% 60%;
+
+    --accent: 330 70% 45%;
+    --accent-foreground: 40 60% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 30% 20%;
+    --input: 350 30% 20%;
+    --ring: 350 80% 55%;
+
+    --radius: 0.75rem;
+
+    --gold: 40 70% 55%;
+    --gold-foreground: 350 40% 8%;
+    --rose-glow: 350 80% 55%;
+
+    --font-display: 'Great Vibes', cursive;
+    --font-body: 'Cormorant Garamond', serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow: hidden;
+  }
+}
+
+
+
+/* Heart Rain */
+@keyframes heart-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heart-sway {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(350 80% 55% / 0.4), 0 0 60px hsl(350 80% 55% / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(350 80% 55% / 0.6), 0 0 100px hsl(350 80% 55% / 0.2);
+  }
+}
+
+@keyframes firework-burst {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-200px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.heart-particle {
+  position: fixed;
+  top: -5vh;
+  font-size: 1.2rem;
+  animation: heart-fall linear forwards;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 0 6px hsl(350 80% 55% / 0.5));
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1s ease-out forwards;
+}
+
+.animate-fade-in-up-delay-1 {
+  animation: fade-in-up 1s ease-out 0.5s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-2 {
+  animation: fade-in-up 1s ease-out 1s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-up-delay-3 {
+  animation: fade-in-up 1s ease-out 1.5s forwards;
+  opacity: 0;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.firework-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: firework-burst 1.2s ease-out forwards;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.celebration-heart {
+  position: fixed;
+  font-size: 2rem;
+  animation: float-up 2s ease-out forwards;
+  pointer-events: none;
+  z-index: 50;
+}
