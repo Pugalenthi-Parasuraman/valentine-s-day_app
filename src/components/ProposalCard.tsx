@@ -105,7 +105,7 @@ const ProposalCard = () => {
   const handleYes = () => {
     setAccepted(true);
     // Play the proposal song
-    const audio = new Audio("/music/proposal-song.mp3");
+    const audio = new Audio("/music/Happy-Family-MassTamilan.io.mp3");
     audio.loop = true;
     audio.play().catch(() => {});
     audioRef.current = audio as any;
@@ -240,16 +240,16 @@ const ProposalCard = () => {
                 className="font-display"
                 style={{ textShadow: "0 2px 10px rgba(0,0,0,0.3)" }}
               >
-                K    N
+                B  S
               </text>
             </svg>
           </div>
 
           <p className="text-6xl md:text-8xl font-display text-primary mb-6">
-            She said Yes!
+            Love You Akka
           </p>
           <p className="text-2xl md:text-3xl font-body text-secondary italic">
-            Forever & Always 💍
+            Forever & Always 
           </p>
           <div className="mt-8 text-5xl animate-bounce">💖</div>
         </div>
