@@ -105,7 +105,7 @@ const ProposalCard = () => {
   const handleYes = () => {
     setAccepted(true);
     // Play the proposal song
-    const audio = new Audio("/music/Happy-Family-MassTamilan.io.mp3");
+    const audio = new Audio("/music/ennalum_nethandi.mp3");
     audio.loop = true;
     audio.play().catch(() => {});
     audioRef.current = audio as any;
@@ -124,7 +124,7 @@ const ProposalCard = () => {
           <div className="relative mb-6 w-64 h-64 md:w-80 md:h-80">
             {/* Heart SVG with flare animation */}
             <svg
-              viewBox="0 0 100 100"
+              viewBox="-50 0 300 200"
               className="w-full h-full drop-shadow-[0_0_50px_hsl(350_80%_55%/0.8)]"
             >
               {/* Animated gradient for flare effect */}
@@ -201,13 +201,15 @@ const ProposalCard = () => {
                 stroke="hsl(350, 100%, 70%)"
                 strokeWidth="1"
                 className="animate-pulse"
+                transform="scale(2) translate(-50 -50)"
               >
                 {/* Heartbeat animation */}
+                {/* Heartbeat animation - 2x Bigger */}
                 <animate
                   attributeName="d"
-                  values="M50,85 C50,85 20,65 20,45 C20,30 30,20 40,20 C45,20 50,25 50,25 C50,25 55,20 60,20 C70,20 80,30 80,45 C80,65 50,85 50,85 Z;
-                          M50,87 C50,87 18,64 18,43 C18,28 28,18 38,18 C43,18 50,23 50,23 C50,23 57,18 62,18 C72,18 82,28 82,43 C82,64 50,87 50,87 Z;
-                          M50,85 C50,85 20,65 20,45 C20,30 30,20 40,20 C45,20 50,25 50,25 C50,25 55,20 60,20 C70,20 80,30 80,45 C80,65 50,85 50,85 Z"
+                  values="M100,170 C100,170 40,130 40,90 C40,60 60,40 80,40 C90,40 100,50 100,50 C100,50 110,40 120,40 C140,40 160,60 160,90 C160,130 100,170 100,170 Z;
+                          M100,174 C100,174 36,128 36,86 C36,56 56,36 76,36 C86,36 100,46 100,46 C100,46 114,36 124,36 C144,36 164,56 164,86 C164,128 100,174 100,174 Z;
+                          M100,170 C100,170 40,130 40,90 C40,60 60,40 80,40 C90,40 100,50 100,50 C100,50 110,40 120,40 C140,40 160,60 160,90 C160,130 100,170 100,170 Z"
                   dur="2s"
                   repeatCount="indefinite"
                 />
@@ -230,26 +232,40 @@ const ProposalCard = () => {
               </circle>
 
               {/* K N text inside heart */}
+
               <text
-                x="50"
-                y="52"
-                fontSize="12"
+                x="100"
+                y="70"
+                fontSize="35"
                 fontWeight="bold"
                 textAnchor="middle"
                 fill="white"
                 className="font-display"
                 style={{ textShadow: "0 2px 10px rgba(0,0,0,0.3)" }}
               >
-                B  S
+                Raj Kannan
+              </text>
+
+              <text
+                x="100"
+                y="125"
+                fontSize="30"
+                fontWeight="bold"
+                textAnchor="middle"
+                fill="white"
+                className="font-display"
+                style={{ textShadow: "0 2px 10px rgba(0,0,0,0.3)" }}
+              >
+                Suga Dhardhini
               </text>
             </svg>
           </div>
 
           <p className="text-6xl md:text-8xl font-display text-primary mb-6">
-            Love You Akka
+            She said Yes!
           </p>
           <p className="text-2xl md:text-3xl font-body text-secondary italic">
-            Forever & Always 
+            Forever & Always
           </p>
           <div className="mt-8 text-5xl animate-bounce">💖</div>
         </div>
